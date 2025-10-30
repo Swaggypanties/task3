@@ -1,0 +1,29 @@
+import { Stack } from "expo-router";
+import React from 'react';
+
+const AuthLayout = () => {
+  return (
+    <>
+    <Stack>
+      <Stack.Screen
+      name="sing-in"
+      options={{
+        headerShown: false
+      }}
+    />
+    
+      <Stack.Screen
+      name="sing-up"
+      options={{
+        headerShown: false
+      }}
+    />
+    </Stack>
+    </>
+
+    
+  )
+}
+
+export default AuthLayout
+

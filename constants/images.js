@@ -1,0 +1,12 @@
+import cards from "../assets/images/cards.png";
+import cat1 from "../assets/images/cat1.png";
+import cat2 from "../assets/images/cat2.png";
+import cat3 from "../assets/images/cat3.png";
+import cat4 from "../assets/images/cat4.png";
+import empty from "../assets/images/empty.png";
+import logoSmall from "../assets/images/logo-small.png";
+import logo from "../assets/images/logo.png";
+import path from "../assets/images/path.png";
+import profile from "../assets/images/profile.png";
+import thumbnail from "../assets/images/thumbnail.png";
+export default { profile, thumbnail, cards, path, logo, logoSmall, empty, cat1, cat2, cat3, cat4 };

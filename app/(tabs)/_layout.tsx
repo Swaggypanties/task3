@@ -1,35 +1,111 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from 'expo-router'
+import React from 'react'
+import { Image, Text, View } from 'react-native'
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+import { icons } from '../../constants'
 
+const TabIcon = ({icon, color, name, focused}) => {
   return (
+    <View className='items-center jsutify-center gap-2'>
+      <Image 
+      source={icon}
+      resizeMode='contain'
+      tintColor={color}
+      className='w-5 h-5' />
+      <Text className={`${focused ? 'font-psemibold' : 'font-pregular'} text-xs`} style={{ color: color}}>
+      {name}
+      </Text>
+    </View>
+  )
+} 
+
+const Tabslayout = () => {
+  return (
+    <>
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
+        tabBarShowLabel: false,
+        tabBarActiveTintColor: "#FFA001",
+        tabBarInactiveTintColor: "#CDCDE0",
+        tabBarStyle: {
+          backgroundColor: "#161622",
+          borderTopWidth: 10,
+          borderTopColor: "#232533",
+          height: 100
+        }
       }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
+      <Tabs.Screen 
+      name="home" 
+      options = {{
+        title: 'Home',
+        headerShown: false,
+        tabBarIcon: ({ color, focused}) => (
+          <TabIcon 
+
+          icon={icons.home}
+          color={color}
+          name="home"
+          focused={focused}
+          />
+
+        )
+
+      }} />
+       <Tabs.Screen 
+      name="bookmark" 
+      options = {{
+        title: 'Bookmark',
+        headerShown: false,
+        tabBarIcon: ({ color, focused}) => (
+          <TabIcon 
+
+          icon={icons.bookmark}
+          color={color}
+          name="Boomark"
+          focused={focused}
+          />
+
+        )
+
+      }} />
+       <Tabs.Screen 
+      name="create" 
+      options = {{
+        title: 'Create',
+        headerShown: false,
+        tabBarIcon: ({ color, focused}) => (
+          <TabIcon 
+
+          icon={icons.plus}
+          color={color}
+          name="Create"
+          focused={focused}
+          />
+
+        )
+
+      }} />
+       <Tabs.Screen 
+      name="profile" 
+      options = {{
+        title: 'Profile',
+        headerShown: false,
+        tabBarIcon: ({ color, focused}) => (
+          <TabIcon 
+
+          icon={icons.profile}
+          color={color}
+          name="Profile"
+          focused={focused}
+          />
+
+        )
+
+      }} />
     </Tabs>
-  );
+    </>
+  )
 }
+
+export default Tabslayout
